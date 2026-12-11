@@ -1,7 +1,6 @@
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
-// 1. Импортируем наш новый компонент кнопки
 import MyButton from './components/MyButton.vue'
 
 const orderResponse = ref(null)
@@ -16,9 +15,7 @@ const createOrder = async () => {
   try {
     const response = await axios.post('http://127.0.0.1:8002/api/orders', {
       user_id: "player_123",
-      items: [
-        { sku: "STEAM_50", quantity: 1 }
-      ]
+      items: [{ sku: "STEAM_50", quantity: 1 }]
     })
     orderResponse.value = response.data
   } catch (err) {
@@ -30,19 +27,21 @@ const createOrder = async () => {
 </script>
 
 <template>
-  <div class="container">
-    <h1>Game Store (Vue + FastAPI)</h1>
-    <p>Нажми кнопку, чтобы отправить запрос на твой Python-сервер.</p>
-    
-    <!-- 2. Используем наш компонент вместо обычной кнопки -->
-    <MyButton 
-      text="Создать тестовый заказ" 
-      :disabled="loading" 
-      @click="createOrder" 
-    />
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>ЛЕГЕНДЫ В<br>МАСШТАБЕ 1/43</h1>
+      <p>Коллекционные модели с высочайшей детализацией.<br>Доставка по РФ.</p>
+      
+      <MyButton 
+        text="СМОТРЕТЬ КАТАЛОГ" 
+        :disabled="loading" 
+        @click="createOrder" 
+      />
+    </div>
+  </div>
 
+  <div class="result-container">
     <div v-if="error" class="error">{{ error }}</div>
-
     <div v-if="orderResponse" class="success">
       <h3>Заказ успешно создан!</h3>
       <pre>{{ orderResponse }}</pre>
@@ -51,9 +50,45 @@ const createOrder = async () => {
 </template>
 
 <style scoped>
-.container { padding: 20px; font-family: sans-serif; max-width: 600px; }
-.error { color: red; margin-top: 15px; background: #ffe6e6; padding: 10px; border-radius: 4px; }
-.success { margin-top: 15px; background: #e6ffe6; padding: 10px; border-radius: 4px; }
+.hero-section {
+  background-image: url('/hero.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 10%;
+  box-sizing: border-box;
+}
+
+.hero-content {
+  max-width: 600px;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  color: white;
+  margin-bottom: 15px;
+  line-height: 1.1;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.hero-content p {
+  font-size: 20px;
+  color: #cccccc;
+  margin-bottom: 30px;
+  line-height: 1.5;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.result-container {
+  padding: 20px;
+  background: #f9f9f9;
+}
+.error { color: red; background: #ffe6e6; padding: 10px; border-radius: 4px; margin-top: 10px; }
+.success { background: #e6ffe6; padding: 10px; border-radius: 4px; margin-top: 10px; }
 pre { background: #333; color: #fff; padding: 10px; border-radius: 4px; overflow-x: auto; }
-/* Обрати внимание: стили для кнопки мы убрали отсюда, так как они теперь живут внутри MyButton.vue */
 </style>
