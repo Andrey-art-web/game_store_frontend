@@ -1,3 +1,4 @@
+![Главная страница](public/hero.png)
 # Game Store Frontend (Vue 3 + Vite)
 
 Этот проект — пользовательский интерфейс для Backend API `game_store` (FastAPI).
