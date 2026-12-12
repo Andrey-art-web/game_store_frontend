@@ -1,4 +1,5 @@
 <script setup>
+import { useOrderStore } from './stores/orderStore'
 import { ref } from 'vue'
 import axios from 'axios'
 import MyButton from './components/MyButton.vue'
@@ -6,6 +7,7 @@ import MyButton from './components/MyButton.vue'
 const orderResponse = ref(null)
 const error = ref(null)
 const loading = ref(false)
+const orderStore = useOrderStore()
 
 const createOrder = async () => {
   loading.value = true
@@ -18,6 +20,7 @@ const createOrder = async () => {
       items: [{ sku: "STEAM_50", quantity: 1 }]
     })
     orderResponse.value = response.data
+    orderStore.addOrder(response.data)
   } catch (err) {
     error.value = 'Ошибка: ' + (err.response?.data?.detail || err.message)
   } finally {
@@ -47,6 +50,13 @@ const createOrder = async () => {
       <pre>{{ orderResponse }}</pre>
     </div>
   </div>
+
+  <div class="orders-list" v-if="orderStore.orders.length > 0">
+  <h3>История заказов (Pinia):</h3>
+  <div v-for="order in orderStore.orders" :key="order.id" class="order-item">
+    <p>ID: {{ order.id }} | Статус: {{ order.status }}</p>
+  </div>
+</div>
 </template>
 
 <style scoped>
@@ -91,4 +101,13 @@ const createOrder = async () => {
 .error { color: red; background: #ffe6e6; padding: 10px; border-radius: 4px; margin-top: 10px; }
 .success { background: #e6ffe6; padding: 10px; border-radius: 4px; margin-top: 10px; }
 pre { background: #333; color: #fff; padding: 10px; border-radius: 4px; overflow-x: auto; }
+
+.orders-list {
+  padding: 20px;
+  background: #fff;
+}
+.order-item {
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+}
 </style>
